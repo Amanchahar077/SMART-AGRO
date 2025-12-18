@@ -19,7 +19,7 @@ app.use(cookieParser());
 app.use(express.json());
 app.use(
   cors({
-    origin: "http://localhost:5173",
+    origin: "https://agri-crop-insight.onrender.com",
     credentials: true,
   })
 );
@@ -41,3 +41,4 @@ const PORT = process.env.PORT || 4000;
 app.listen(PORT, () => {
   console.log(`Server is running on PORT: ${PORT}`);
 });
+

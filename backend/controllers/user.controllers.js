@@ -32,12 +32,13 @@ export const register = async (req, res) => {
 
     const token = genToken(user._id);
 
-    res.cookie("token", token, {
-      secure: false,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      httpOnly: true,
-    });
+   res.cookie("token", token, {
+  httpOnly: true,                 // 🔒 secure from JS access
+  secure: true,                   // ✅ MUST be true in production (HTTPS)
+  sameSite: "none",               // ✅ required for cross-domain cookies
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+});
+;
 
     return res.status(201).json({
       success: true,
@@ -73,11 +74,11 @@ export const login = async (req, res) => {
     const token = genToken(user._id);
 
     res.cookie("token", token, {
-      secure: false,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      httpOnly: true,
-    });
+  httpOnly: true,                 // 🔒 secure from JS access
+  secure: true,                   // ✅ MUST be true in production (HTTPS)
+  sameSite: "none",               // ✅ required for cross-domain cookies
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+});
 
     return res.json({ success: true, user });
   } catch (error) {
@@ -110,11 +111,12 @@ export const googleAuth = async (req, res) => {
     const token = genToken(user._id);
 
     res.cookie("token", token, {
-      secure: false,
-      sameSite: "strict",
-      maxAge: 7 * 24 * 60 * 60 * 1000,
-      httpOnly: true,
-    });
+  httpOnly: true,                 // 🔒 secure from JS access
+  secure: true,                   // ✅ MUST be true in production (HTTPS)
+  sameSite: "none",               // ✅ required for cross-domain cookies
+  maxAge: 7 * 24 * 60 * 60 * 1000, // 7 days
+});
+
 
     return res.json({ success: true, user });
   } catch (error) {
@@ -256,3 +258,4 @@ export const resetPassword = async (req, res) => {
     return res.json({ success: false, message: error.message });
   }
 };
+

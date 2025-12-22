@@ -148,7 +148,7 @@ Reports Page
 
 🧑‍💻 Developer
 
-Pranshu Chauhan
+Adarsh Varma
 Full Stack MERN Developer | AI Enthusiast
 Building Smart Solutions for Modern Agriculture 🌱
 
